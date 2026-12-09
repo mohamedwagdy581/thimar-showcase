@@ -11,12 +11,21 @@ with Flutter and Supabase by [Mohamed Wagdy](https://mohamedwagdy581.github.io).
 
 Status: getting ready for Google Play (Android). The live demo has 6 stores in Jeddah and 840 products.
 
-## Screenshots (customer app, Arabic)
+## Screenshots (customer app)
+
+**Arabic**
 
 | | | | |
 |---|---|---|---|
 | ![Home](screenshots/phone-ar-1.jpg) | ![Categories and offers](screenshots/phone-ar-2.jpg) | ![Stores](screenshots/phone-ar-3.jpg) | ![Store](screenshots/phone-ar-4.jpg) |
 | ![Browse](screenshots/phone-ar-5.jpg) | ![Filters](screenshots/phone-ar-6.jpg) | ![Product](screenshots/phone-ar-7.jpg) | ![Cart](screenshots/phone-ar-8.jpg) |
+
+**English**
+
+| | | | |
+|---|---|---|---|
+| ![Home](screenshots/phone-en-1.jpg) | ![Categories and offers](screenshots/phone-en-2.jpg) | ![Stores](screenshots/phone-en-3.jpg) | ![Store](screenshots/phone-en-4.jpg) |
+| ![Browse](screenshots/phone-en-5.jpg) | ![Filters](screenshots/phone-en-6.jpg) | ![Product](screenshots/phone-en-7.jpg) | ![Cart](screenshots/phone-en-8.jpg) |
 
 ## What is in it
 
