@@ -18,14 +18,28 @@ Status: getting ready for Google Play (Android). The live demo has 6 stores in J
 | | | | |
 |---|---|---|---|
 | ![Home](screenshots/phone-ar-1.jpg) | ![Categories and offers](screenshots/phone-ar-2.jpg) | ![Stores](screenshots/phone-ar-3.jpg) | ![Store](screenshots/phone-ar-4.jpg) |
-| ![Browse](screenshots/phone-ar-5.jpg) | ![Filters](screenshots/phone-ar-6.jpg) | ![Product](screenshots/phone-ar-7.jpg) | ![Cart](screenshots/phone-ar-8.jpg) |
+| ![Filters](screenshots/phone-ar-5.jpg) | ![Product](screenshots/phone-ar-6.jpg) | ![Checkout](screenshots/phone-ar-7.jpg) | ![Order tracking](screenshots/phone-ar-8.jpg) |
 
 **English**
 
 | | | | |
 |---|---|---|---|
 | ![Home](screenshots/phone-en-1.jpg) | ![Categories and offers](screenshots/phone-en-2.jpg) | ![Stores](screenshots/phone-en-3.jpg) | ![Store](screenshots/phone-en-4.jpg) |
-| ![Browse](screenshots/phone-en-5.jpg) | ![Filters](screenshots/phone-en-6.jpg) | ![Product](screenshots/phone-en-7.jpg) | ![Cart](screenshots/phone-en-8.jpg) |
+| ![Filters](screenshots/phone-en-5.jpg) | ![Product](screenshots/phone-en-6.jpg) | ![Checkout](screenshots/phone-en-7.jpg) | ![Order tracking](screenshots/phone-en-8.jpg) |
+
+## Screenshots (store dashboard)
+
+| | |
+|---|---|
+| ![Orders](dashboard/orders-en.jpg) | ![Order details](dashboard/order-en.jpg) |
+| ![Reports](dashboard/reports-en.jpg) | ![Store settings](dashboard/settings-en.jpg) |
+
+Arabic versions are in [`dashboard/`](dashboard/).
+
+## Brochure
+
+A 6-page overview of the app and the dashboard, for stores and anyone curious:
+[Arabic (PDF)](brochure/thimar-brochure-ar.pdf) · [English (PDF)](brochure/thimar-brochure-en.pdf).
 
 ## What is in it
 
@@ -91,6 +105,9 @@ Functions in TypeScript/Deno), Firebase Cloud Messaging, Firebase Hosting, googl
   بعدّاد، وسلة، ودفع عند الاستلام، ومتابعة الطلب لحظة بلحظة، وإشعارات، ودخول بجوجل.
 - **لوحة المتجر:** فيها الطلبات الجديدة بصوت تنبيه، والمنتجات، والعروض، والتقارير، والفواتير، والموظفين.
 - **الأمان:** بيانات كل متجر معزولة جوه قاعدة البيانات نفسها (RLS)، والأسعار بتتحسب على السيرفر.
+
+**الكتيّب:** 6 صفحات بتعرّف بالتطبيق ولوحة التحكم: [بالعربي (PDF)](brochure/thimar-brochure-ar.pdf) · [بالإنجليزي (PDF)](brochure/thimar-brochure-en.pdf).
+وصور لوحة التحكم بالعربي في [`dashboard/`](dashboard/).
 
 الكود نفسه خاص. للاطلاع عليه لغرض توظيف أو شراكة: **thimar.application@gmail.com**
 
