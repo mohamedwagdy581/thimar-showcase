@@ -28,6 +28,15 @@ and 840 products.
 | ![Home](screenshots/phone-en-1.jpg) | ![Categories and offers](screenshots/phone-en-2.jpg) | ![Stores](screenshots/phone-en-3.jpg) | ![Store](screenshots/phone-en-4.jpg) |
 | ![Filters](screenshots/phone-en-5.jpg) | ![Product](screenshots/phone-en-6.jpg) | ![Checkout](screenshots/phone-en-7.jpg) | ![Order tracking](screenshots/phone-en-8.jpg) |
 
+## Screenshots (dark theme)
+
+The customer app follows the phone's theme, or the customer picks light or dark from their account.
+
+| | | | | |
+|---|---|---|---|---|
+| ![Home](dark/home-en.jpg) | ![Store](dark/store-en.jpg) | ![Order tracking](dark/track-en.jpg) | ![Driver: orders on offer](dark/offers-en.jpg) | ![Driver: hand-over](dark/delivery-en.jpg) |
+| ![Home](dark/home-ar.jpg) | ![Store](dark/store-ar.jpg) | ![Order tracking](dark/track-ar.jpg) | ![Driver: orders on offer](dark/offers-ar.jpg) | ![Driver: hand-over](dark/delivery-ar.jpg) |
+
 ## Screenshots (store dashboard)
 
 | | |
@@ -51,6 +60,17 @@ code and a photo, and the store sees who holds which order and how much cash.
 | ![Drivers in the dashboard](dashboard/drivers-en.jpg) | ![An order with its driver](dashboard/order-driver-en.jpg) |
 
 Arabic versions are in [`drivers/`](drivers/) and [`dashboard/`](dashboard/).
+
+## Screenshots (platform admin)
+
+The platform admin sees every store with platform-wide numbers, approves stores for the marketplace, invites
+their owners, suspends or reopens them, and manages the cities and districts the platform serves.
+
+| | | |
+|---|---|---|
+| ![Platform](admin/platform-en.jpg) | ![A store](admin/store-en.jpg) | ![Cities and districts](admin/areas-en.jpg) |
+
+Arabic versions are in [`admin/`](admin/).
 
 ## Case study and brochure
 
@@ -137,12 +157,14 @@ Functions in TypeScript/Deno), Firebase Cloud Messaging, Firebase Hosting, googl
 - **لوحة المتجر:** فيها الطلبات الجديدة بصوت تنبيه، والمنتجات، والعروض، والتقارير، والفواتير، والموظفين.
 - **المناديب:** جوه تطبيق العميل. الطلب اللي بيتجهز بيتعرض على مناديب المتجر المتاحين، وأول واحد ياخده بيبقى بتاعه.
   ومبيتقفلش "تم التوصيل" غير بصورة من الكاميرا ومكانها ووقتها، وكود من 4 أرقام بيدّيه العميل للمندوب.
+- **أدمن المنصة:** بيشوف كل المتاجر وأرقام المنصة، ويعتمد المتجر في السوق، ويدعو صاحبه، ويوقفه أو يرجّعه، ويدير المدن والأحياء.
+- **الثيم الداكن:** تطبيق العميل بيمشي مع ثيم الموبايل، أو العميل يختار فاتح أو داكن من حسابه.
 - **الأمان:** بيانات كل متجر معزولة جوه قاعدة البيانات نفسها (RLS)، والأسعار بتتحسب على السيرفر.
 
 **دراسة الحالة:** إزاي ثمار اتبنى، وأصعب المشاكل وحلها: [بالعربي (PDF)](case-study/thimar-case-study-ar.pdf) · [بالإنجليزي (PDF)](case-study/thimar-case-study-en.pdf).
 
 **الكتيّب:** 6 صفحات بتعرّف بالتطبيق ولوحة التحكم: [بالعربي (PDF)](brochure/thimar-brochure-ar.pdf) · [بالإنجليزي (PDF)](brochure/thimar-brochure-en.pdf).
-وصور لوحة التحكم والمناديب بالعربي في [`dashboard/`](dashboard/) و[`drivers/`](drivers/).
+وصور لوحة التحكم والمناديب والأدمن بالعربي في [`dashboard/`](dashboard/) و[`drivers/`](drivers/) و[`admin/`](admin/)، والثيم الداكن في [`dark/`](dark/).
 
 الكود نفسه خاص. للاطلاع عليه لغرض توظيف أو شراكة: **thimar.application@gmail.com**
 
