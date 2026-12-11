@@ -9,7 +9,8 @@ with Flutter and Supabase by [Mohamed Wagdy](https://mohamedwagdy581.github.io).
 > The source code is private. This page shows what the product does and how it is built. The code is available
 > on request for hiring or partnership: **thimar.application@gmail.com**.
 
-Status: getting ready for Google Play (Android). The live demo has 6 stores in Jeddah and 840 products.
+Status: in closed testing on Google Play (Android), in Egypt and Saudi Arabia. The live demo has 6 stores in Jeddah
+and 840 products.
 
 ## Screenshots (customer app)
 
@@ -36,10 +37,27 @@ Status: getting ready for Google Play (Android). The live demo has 6 stores in J
 
 Arabic versions are in [`dashboard/`](dashboard/).
 
-## Brochure
+## Screenshots (drivers)
 
-A 6-page overview of the app and the dashboard, for stores and anyone curious:
-[Arabic (PDF)](brochure/thimar-brochure-ar.pdf) · [English (PDF)](brochure/thimar-brochure-en.pdf).
+A store's drivers work inside the customer app. They take orders on offer, hand them over with the customer's
+code and a photo, and the store sees who holds which order and how much cash.
+
+| | | | |
+|---|---|---|---|
+| ![Orders on offer](drivers/offers-en.jpg) | ![Handing over an order](drivers/delivery-en.jpg) | ![Today and cash held](drivers/today-en.jpg) | ![The customer's delivery code](drivers/customer-code-en.jpg) |
+
+| | |
+|---|---|
+| ![Drivers in the dashboard](dashboard/drivers-en.jpg) | ![An order with its driver](dashboard/order-driver-en.jpg) |
+
+Arabic versions are in [`drivers/`](drivers/) and [`dashboard/`](dashboard/).
+
+## Case study and brochure
+
+- **Case study:** how Thimar is built, the hard parts and how they were solved:
+  [English (PDF)](case-study/thimar-case-study-en.pdf) · [Arabic (PDF)](case-study/thimar-case-study-ar.pdf).
+- **Brochure:** a 6-page overview of the app and the dashboard, for stores and anyone curious:
+  [English (PDF)](brochure/thimar-brochure-en.pdf) · [Arabic (PDF)](brochure/thimar-brochure-ar.pdf).
 
 ## What is in it
 
@@ -47,6 +65,7 @@ A 6-page overview of the app and the dashboard, for stores and anyone curious:
 |---|---|---|
 | Customer app | Shoppers: browse, search, filter, cart, checkout, live order status, push notifications | Android, iOS, Web, Windows, macOS |
 | Store dashboard | Owners and staff: live orders with a chime, products and offers, reports, invoices, staff invites | Web (live on Firebase Hosting), desktop, mobile |
+| Drivers | A store's drivers: orders on offer, pickup, hand-over with a code and a photo, cash held | Inside the customer app |
 | Platform admin | The operator: stores, approvals, cities and districts, platform numbers | Inside the dashboard |
 | Backend | Postgres with Row Level Security, Edge Functions, Realtime, Storage | Supabase |
 
@@ -59,18 +78,29 @@ A 6-page overview of the app and the dashboard, for stores and anyone curious:
 - Sign in with email or Google (the native account sheet on Android, with a nonce check).
 - Live order status, cancel while pending, rate the store, re-order.
 - Push notifications when the store moves an order (Firebase Cloud Messaging).
+- A delivery code to give the driver at the door.
 
 **Store dashboard**
 - Live order list with status actions, call or WhatsApp the customer, printable invoices (A4 or 80 mm roll, VAT).
 - A category tree, products with units, quantity steps and several images, timed offers.
 - Sales reports, opening hours, delivery areas and fees, staff roles (staff never see owner screens: the
   routes redirect and the database refuses the calls).
+- Drivers: invite by email, see who is available and what each one holds, assign or move an order, and mark
+  the cash received.
+
+**Drivers**
+- An order being prepared is offered to the store's available drivers; the first to take it gets it. The
+  database locks the row, so two drivers can never hold the same order.
+- A driver carries a few orders at once, all in one district.
+- Delivered only with a camera photo, the place and time it was taken, and the customer's 4-digit code (five
+  tries). Without the code, the driver writes why, and the dashboard shows it.
+- The driver sees the customer's phone and address only while he holds the order.
 
 ## How it is built
 
 ```mermaid
 flowchart LR
-  C[Customer app<br/>Flutter] -->|supabase-dart| A[Auth]
+  C[Customer & driver app<br/>Flutter] -->|supabase-dart| A[Auth]
   D[Store dashboard<br/>Flutter web] -->|supabase-dart| A
   C --> P[(Postgres + RLS)]
   D --> P
@@ -101,13 +131,18 @@ Functions in TypeScript/Deno), Firebase Cloud Messaging, Firebase Hosting, googl
 **ثمار** سوق إلكتروني لمحلات الفواكه والخضار، وفيه أكتر من متجر. العميل يختار حيّه، ويشوف المتاجر اللي بتوصّل
 له، ويطلب. وكل متجر يدير طلباته ومنتجاته وعروضه من لوحة تحكم خاصة بيه. التطبيق مبني بـ Flutter وSupabase.
 
+- **الحالة:** في الاختبار المغلق على Google Play، في مصر والسعودية.
 - **تطبيق العميل:** عربي أولاً ومعاه إنجليزي، وبيشتغل على الموبايل والتابلت والكمبيوتر. فيه بحث وفلاتر، وعروض
   بعدّاد، وسلة، ودفع عند الاستلام، ومتابعة الطلب لحظة بلحظة، وإشعارات، ودخول بجوجل.
 - **لوحة المتجر:** فيها الطلبات الجديدة بصوت تنبيه، والمنتجات، والعروض، والتقارير، والفواتير، والموظفين.
+- **المناديب:** جوه تطبيق العميل. الطلب اللي بيتجهز بيتعرض على مناديب المتجر المتاحين، وأول واحد ياخده بيبقى بتاعه.
+  ومبيتقفلش "تم التوصيل" غير بصورة من الكاميرا ومكانها ووقتها، وكود من 4 أرقام بيدّيه العميل للمندوب.
 - **الأمان:** بيانات كل متجر معزولة جوه قاعدة البيانات نفسها (RLS)، والأسعار بتتحسب على السيرفر.
 
+**دراسة الحالة:** إزاي ثمار اتبنى، وأصعب المشاكل وحلها: [بالعربي (PDF)](case-study/thimar-case-study-ar.pdf) · [بالإنجليزي (PDF)](case-study/thimar-case-study-en.pdf).
+
 **الكتيّب:** 6 صفحات بتعرّف بالتطبيق ولوحة التحكم: [بالعربي (PDF)](brochure/thimar-brochure-ar.pdf) · [بالإنجليزي (PDF)](brochure/thimar-brochure-en.pdf).
-وصور لوحة التحكم بالعربي في [`dashboard/`](dashboard/).
+وصور لوحة التحكم والمناديب بالعربي في [`dashboard/`](dashboard/) و[`drivers/`](drivers/).
 
 الكود نفسه خاص. للاطلاع عليه لغرض توظيف أو شراكة: **thimar.application@gmail.com**
 
